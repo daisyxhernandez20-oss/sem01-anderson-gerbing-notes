@@ -1,0 +1,228 @@
+---
+title: "Article Notes: The Two-Step Approach to Structural Equation Modeling"
+author: "Daisy Hernandez"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+---
+
+# Introduction
+
+- The article gives substantive researchers practical guidance on using structural equation modeling (SEM) to test and develop theory, and it proposes a comprehensive two-step approach built on nested models and sequential chi-square difference tests (Anderson and Gerbing 1988, 411).
+- The authors argue that model building really involves two conceptually distinct models:
+  - A **confirmatory measurement model** links each observed measure to the construct it is supposed to reflect, while all constructs are allowed to correlate freely.
+  - A **confirmatory structural model** specifies the causal relations among the constructs that a theory predicts.
+- Programs like LISREL and EQS can estimate both parts at once in a single step, but the authors stress that being able to do this does not make it the best way to build a model.
+- Their main claim is that researchers gain a lot by estimating and respecifying the measurement model first, before estimating the measurement and structural parts together.
+- This sequence links SEM to construct validity:
+  - The measurement model tests **convergent and discriminant validity**.
+  - Once those are acceptable, testing the structural model becomes a test of **nomological validity**, meaning whether the constructs relate to each other the way theory predicts (Anderson and Gerbing 1988, 411).
+
+# Background
+
+## Exploratory Versus Confirmatory Analyses
+
+- The authors argue that exploratory and confirmatory research are not a strict either/or choice. They describe them as an ordered progression, because many studies involve some variables that are well understood and others that are not.
+- They use factor analysis to illustrate this progression:
+  1. Exploratory factor analysis with no preset number of factors is purely exploratory.
+  2. Maximum likelihood (ML) or generalized least squares (GLS) exploratory analysis lets the researcher specify a hypothesized number of factors and test the fit.
+  3. Confirmatory analysis requires the measurement model to be specified in advance. The authors note that "restricted analysis" might be a better name, since many parameters are fixed in advance, usually at zero (Anderson and Gerbing 1988, 412).
+- Because first measurement models almost never fit well, researchers usually respecify them using the same data. This means the analysis is no longer purely confirmatory.
+- The final step is cross-validation on a new sample from the same population. The strongest version fixes the parameters at the values estimated in the first sample, which the authors call the quintessential confirmatory analysis (Anderson and Gerbing 1988, 412).
+- This connects to respecification later in the article: any model changed based on the data needs new data to truly confirm it.
+
+## Complementary Approaches for Theory Testing Versus Predictive Application
+
+- The authors separate two purposes for SEM: **theory testing and development** versus **prediction and application**. Each purpose fits a different estimation method and underlying model.
+- **Full-information ML or GLS with the common factor model** is best for theory testing:
+  - Each measure is assumed to contain random error and measure-specific variance (together called uniqueness), which are modeled separately and kept out of the construct's definition.
+  - Correlations among constructs are adjusted for the attenuation caused by this unwanted variance.
+  - These methods give the most efficient estimates and an overall test of model fit.
+  - One downside is factor score indeterminacy, which matters for prediction but not for theory testing.
+- **Partial least squares (PLS) with the principal component model** is best for prediction:
+  - It treats all variance in the measures as useful and estimates latent variables as exact combinations of the observed measures, which gives exact component scores.
+  - Fit is judged by the percentage of variance explained.
+- The authors list several weaknesses of PLS for theory testing:
+  - It neither assumes nor tests unidimensional measurement, so the meaning of the latent variables can be unclear.
+  - As a limited-information method, its estimates are less efficient, standard errors require jackknife or bootstrap procedures, and there is no overall fit test.
+  - Its estimates are only correct when both the sample size and the number of indicators per construct become large. In practice, it tends to underestimate correlations among constructs and overestimate loadings (Anderson and Gerbing 1988, 412).
+- The conclusion is that the two methods complement each other: ML or GLS for theory, and PLS for prediction. The rest of the article focuses on the ML or GLS confirmatory approach.
+
+## Estimation Methods
+
+- ML has been the dominant estimation method since the 1960s. Under multivariate normality, its estimates are unbiased, consistent, and efficient in large samples, and it provides standard errors and an overall chi-square test.
+- ML parameter estimates are fairly robust to moderate nonnormality, but its **standard errors and chi-square test are not**. Peaked (leptokurtic) data tend to make the chi-square test reject models too often (Anderson and Gerbing 1988, 413).
+- The authors describe a family of GLS methods that minimize a weighted function of residuals. The choice of the weight matrix determines the specific method, such as unweighted least squares or a version equivalent to ML.
+- Newer methods relax the normality assumption:
+  - **Asymptotically distribution-free (ADF)** estimation from Browne (called AGLS in EQS and WLS in LISREL 7) uses fourth-order moments, but it becomes computationally impractical with many variables.
+  - Approximations include linearized estimators (LAGLS in EQS) and diagonally weighted least squares (DWLS in LISREL 7).
+  - **Elliptical estimation** in EQS allows variables to share a common kurtosis.
+  - **ARLS**, proposed by Bentler, updates the weight matrix at each step.
+- Other developments include correct standard errors when analyzing correlations rather than covariances, and polychoric or polyserial correlations for noncontinuous variables, both available through PRELIS (Anderson and Gerbing 1988, 414).
+- The authors' practical advice is to check multivariate normality and make an informed choice. Many data sets may be close enough to normal, and the newer methods need much larger samples.
+
+# Confirmatory Measurement Model
+
+- The confirmatory measurement model expresses each observed measure as a function of its underlying construct (through a factor loading) plus a term for random error and measure specificity, with constructs free to correlate (Anderson and Gerbing 1988, 414).
+- Everything else in the two-step approach depends on this model, because structural relationships only have clear meaning when the constructs are measured well.
+
+## Need for Unidimensional Measurement
+
+- The authors call unidimensional measurement a crucial undertaking. Assigning meaning to a construct requires that its indicators share only one underlying trait in common (Anderson and Gerbing 1988, 414).
+- They describe two necessary criteria for unidimensionality:
+  - **Internal consistency**: indicators of the same construct should correlate with each other in the pattern predicted by a single factor. Testing this directly requires at least four measures of a construct.
+  - **External consistency**: indicators of one construct should relate to indicators of other constructs in a consistent way. Internal consistency is actually a special case of external consistency, and when a construct has fewer than four indicators, external consistency becomes the only criterion (Anderson and Gerbing 1988, 415).
+- **Multiple-indicator (congeneric) measurement models** are preferred because each construct is defined by at least two measures and each measure reflects only one construct. Models with correlated errors or cross-loadings are not unidimensional, which makes the constructs harder to interpret.
+- The authors respond to Cattell's criticism that items are often factorially complex and that a unidimensional item set may just be a narrow "bloated specific." They agree that first-order factors may not be the constructs of interest, but they suggest the two views can be reconciled by treating the item composites as inputs to higher-order (second-order) factor analysis (Anderson and Gerbing 1988, 415).
+
+## Specification
+
+- **Setting the metric**: the authors prefer fixing each factor's variance at 1.0 rather than fixing one loading per factor at 1.0. This way, every loading can be tested for significance, which is more useful than testing whether factor variances differ from zero (Anderson and Gerbing 1988, 415).
+- **Single indicators**: multiple indicators are strongly preferred, but when only one exists it should not be treated as perfectly measured.
+  - Ideally, the error variance comes from an independent estimate in prior research.
+  - Otherwise, one option is to set the error variance at 10 percent of the indicator's variance with the loading set accordingly.
+  - Another option is to set it at the smallest error variance estimated for the other indicators, since that value at least comes from the same sample and instrument.
+- **Sample size**:
+  - In the authors' simulation work, bias in ML estimates was negligible even at a sample size of 50, but individual estimates could still be far from population values.
+  - A sample of 150 or more is usually needed for standard errors small enough to be useful, and is usually enough for a converged and proper solution when each factor has three or more indicators (Anderson and Gerbing 1988, 415–416).
+  - Factors with only two indicators can cause problems and may need larger samples.
+  - ADF methods need much larger samples, and early studies suggest at least 400 to 500 (Anderson and Gerbing 1988, 416).
+- **Nonconvergence and improper solutions** are more common in small samples. Nonconvergence means the algorithm cannot settle on a solution, while improper solutions contain impossible values, like negative error variances.
+
+## Assessment of Fit
+
+- Once a converged, proper solution exists, overall fit is judged with indices such as:
+  - The chi-square likelihood ratio test and its probability value.
+  - The goodness of fit index and the root-mean-square residual from LISREL.
+  - The normed and nonnormed fit indices of Bentler and Bonett from EQS (Anderson and Gerbing 1988, 416).
+- **Convergent validity** is supported when each indicator's loading on its intended construct is significant, which the authors define as greater than twice its standard error.
+- **Discriminant validity** can be tested in two ways:
+  - Fix the correlation between two constructs at 1.0 and compare that model to the unconstrained model with a chi-square difference test. A significantly better fit for the unconstrained model means the constructs are not perfectly correlated.
+  - Check whether the confidence interval of plus or minus two standard errors around the correlation includes 1.0.
+- The chi-square difference test should be done **one pair of constructs at a time**, because testing many pairs together can hide a pair that fails. When several tests are run, the significance level of each should be adjusted to keep the overall error rate at the intended level (Anderson and Gerbing 1988, 416).
+- These tests connect fit assessment directly to construct validity: the measurement model is where convergent and discriminant validity are established before any theory is tested.
+
+## Respecification
+
+- The authors expect that most measurement models will need some revision, but they stress that changes should never be based on statistics alone. Theory and item content should guide decisions, which limits the number of models tried and reduces capitalizing on sampling error (Anderson and Gerbing 1988, 416).
+- **Fixing nonconvergence**: researchers can use content knowledge to reassign problem indicators to different constructs or drop them.
+- **Fixing improper solutions**: van Driel identified three causes, namely sampling error with true values near zero, a misspecified model, and underidentification. If the confidence interval around a negative estimate includes positive values, sampling error is the likely cause, and fixing the parameter at zero or a very small positive number has little effect on the rest of the model (Anderson and Gerbing 1988, 417).
+- When the solution is proper but fit is poor, there are **four ways to respecify** an indicator:
+  1. Relate it to a different factor.
+  2. Delete it.
+  3. Relate it to multiple factors.
+  4. Allow correlated measurement errors.
+- The first two are preferred because they keep measurement unidimensional. The last two blur the meaning of the constructs.
+- Correlated errors are only justified when specified in advance, such as when the same measure is taken at several points in time. Adding them afterward takes advantage of chance at the cost of just one degree of freedom, and it can even hide the true underlying structure (Anderson and Gerbing 1988, 417).
+- **Diagnostic tools**:
+  - **Patterns of normalized residuals** are the most useful guide. An indicator assigned to the wrong factor tends to show large negative residuals with its assigned factor and large positive residuals with the factor it belongs to.
+  - **Similarity coefficients** summarize internal and external consistency between pairs of indicators. Indicators of the same factor should usually have values of about .8 or higher.
+  - **Multiple-groups analysis** defines each factor as the simple sum of its indicators, which makes misspecification easier to locate.
+- A measurement model can still be judged acceptable even when its chi-square is significant, as long as the normed fit index, the root-mean-square residual, and the number and size of large residuals support that judgment (Anderson and Gerbing 1988, 417).
+
+# One-Step Versus Two-Step Modeling Approaches
+
+- The authors' main point is that "much is to be gained from separate estimation and respecification of the measurement model" before measurement and structural parts are estimated together (Anderson and Gerbing 1988, 417). This sentence summarizes the purpose of the whole article: measurement should be settled before theory is tested.
+- The two-step approach uses nested models, a pseudo chi-square test, and sequential chi-square difference tests (SCDTs) to judge the theoretical model separately from the measurement model.
+
+## The Confirmatory Structural Model
+
+- The structural model specifies the causal relations among constructs. It includes:
+  - **Endogenous constructs**, whose causes are specified within the model.
+  - **Exogenous constructs**, whose causes lie outside the model.
+  - Coefficients for effects among endogenous constructs and from exogenous to endogenous constructs, plus residual terms for unexplained variance (Anderson and Gerbing 1988, 418).
+- In structural models, measures of exogenous constructs are labeled x and measures of endogenous constructs are labeled y, each with its own measurement submodel.
+- **Interpretational confounding** is the key problem with the one-step approach. Following Burt, it happens when the empirical meaning given to a construct differs from the meaning the researcher intended before estimation, and that meaning can shift depending on which structural paths are free or fixed.
+- It shows up as **large changes in the loadings** when different structural models are estimated. In a one-step approach, it may go undetected, so fit gets maximized at the cost of meaningful constructs (Anderson and Gerbing 1988, 418).
+- Estimating the measurement model first reduces this risk, because no structural constraints are imposed. With acceptable unidimensional measurement, the loadings should barely change when structural models are added.
+
+## Recommended Two-Step Modeling Approach
+
+### Step 1: Evaluate the Measurement Model
+
+- **What it represents**: a confirmatory factor analysis in which each indicator reflects one construct and all constructs correlate freely, with no causal paths imposed.
+- **Why it is evaluated separately**: separating it from the theory means that measurement problems are found and fixed before they can distort, or be hidden by, the structural results.
+- **What researchers learn**:
+  - Whether each indicator loads significantly on its construct (convergent validity).
+  - Whether each set of indicators reflects one construct (unidimensionality through internal and external consistency).
+  - Whether constructs are distinct from one another (discriminant validity).
+- **When fit is inadequate**: researchers should examine residual patterns, similarity coefficients, and item content, then reassign or delete problem indicators. They should avoid post hoc cross-loadings and correlated errors and ideally cross-validate the revised model.
+- Because the measurement model later serves as the baseline in the SCDTs, and its fit test is asymptotically independent of those tests, researchers can respecify it to get the best measurement possible and still test their theory fairly (Anderson and Gerbing 1988, 419, 422).
+
+### Step 2: Evaluate the Structural Model
+
+- **What it represents**: the researcher's theory about which constructs affect which others, with some paths estimated and others fixed at zero.
+- **How it differs**: the measurement model lets every pair of constructs correlate freely, while the structural model places theory-based restrictions on those relationships. In fact, the measurement model is formally the same as a saturated structural model (Anderson and Gerbing 1988, 418).
+- **Why it comes second**: paths among constructs only mean something if the constructs are validly measured. Testing the theory first could produce misleading conclusions about the theory.
+- **How it tests hypotheses**: the researcher compares the theoretical model to nested alternatives to see whether the restrictions it imposes are consistent with the construct covariances.
+- **Nomological validity**: comparing the theoretical model to the saturated measurement model gives an asymptotically independent test of whether the constructs relate as the theory predicts, which is a test of nomological validity (Anderson and Gerbing 1988, 419).
+
+### The Five Nested Models
+
+- A model is **nested** in another when its free parameters are a subset of the other model's free parameters, usually because some paths are fixed at zero.
+- The authors recommend estimating five nested structural models (Anderson and Gerbing 1988, 418):
+  - **Ms (saturated model)**: all paths among constructs are estimated. It is equivalent to the measurement model.
+  - **Mu (unconstrained model)**: the theoretical model plus the "next most likely" additional paths.
+  - **Mt (theoretical model)**: the researcher's model of interest.
+  - **Mc (constrained model)**: the theoretical model with the "next most likely" paths removed.
+  - **Mn (null model)**: all paths among constructs are fixed at zero.
+- These models form an order from most to least restricted: Mn, Mc, Mt, Mu, Ms.
+
+### Pseudo Chi-Square Test
+
+- Before testing specific theories, the researcher checks whether **any** structural model could fit. This test uses the chi-square of Ms (the lowest any structural model could have) with the degrees of freedom of Mn (the most any structural model could have).
+- If this test is significant, no structural model can fit acceptably, which signals that the measurement model has a basic flaw that must be fixed first. A researcher using a one-step approach would not know this (Anderson and Gerbing 1988, 418).
+
+### Sequential Chi-Square Difference Tests and the Decision Tree
+
+- The difference in chi-square between two nested models is itself distributed as chi-square, with degrees of freedom equal to the difference in their degrees of freedom. Steiger, Shapiro, and Browne showed these sequential tests are asymptotically independent (Anderson and Gerbing 1988, 418–419).
+- In their decision tree (Figure 1), the authors recommend this order (Anderson and Gerbing 1988, 419–421):
+  1. **Mt versus Ms**: does the theoretical model explain the construct covariances as well as the saturated model? This is the test of nomological validity.
+  2. **Mc versus Mt, and Mc versus Ms**: if neither is significant, accept Mc, the most parsimonious adequate model. If Mt had failed against Ms but Mc passes, some paths in Mt were unnecessary and only cost degrees of freedom.
+  3. **Mt versus Mu**: if not significant and Mt fit well against Ms, accept Mt. If significant, the extra paths add real explanation, so accept Mu (or test Mu against Ms when Mt failed).
+  4. If Mt failed and adding the next most likely paths did not help, the researcher must try a different theoretical direction (Mu′). If Mu still fails against Ms, the researcher keeps relaxing paths in the same direction (Mu2).
+- At those last steps, the authors note that the approach shifts from **confirmatory to increasingly exploratory**, which connects back to their earlier warnings about respecification and capitalizing on chance.
+- **Degrees of freedom and causal inference**: if a theory specifies direct paths among all constructs, there are no degrees of freedom left for the Mt versus Ms test. That model cannot be told apart from the measurement model, so no causal interpretation is justified. Qualified causal claims are possible only when a considerable share of possible paths are fixed at zero and fit is acceptable (Anderson and Gerbing 1988, 419).
+
+## Advantages of the Two-Step Approach
+
+- **Finds the source of poor fit**: because measurement is tested first, a poorly fitting full model can be traced to either the measurement or the theory. The pseudo chi-square test even shows whether any structural model could fit.
+- **Prevents masked misfit**: estimating the two parts separately keeps good fit in one part from compensating for, and hiding, poor fit in the other, which can happen in a one-step approach (Anderson and Gerbing 1988, 421).
+- **Prevents interpretational confounding**: settling the measurement model first keeps construct meaning stable across alternative structural models, so the loadings should change only trivially.
+- **Supports meaningful comparisons of theories**: all alternative models share the same measurement model, so differences in fit reflect differences in theory. The SCDT framework formally compares the theory to its next most likely rivals, following Bagozzi's call to test rival explanations in the same study.
+- **Shows the fit versus causal inference trade-off**: adding paths usually improves fit but weakens the ability to make causal claims. Paths specified as absent and then supported also provide theoretical information (Anderson and Gerbing 1988, 421).
+- In their conclusion, the authors summarize the strengths: it tests significance for all loadings, checks whether any structural model could fit, gives an asymptotically independent test of the theory, allows respecification of measurement without biasing that test, and provides a framework for comparing the theory with its alternatives (Anderson and Gerbing 1988, 422).
+
+## Additional Considerations in Structural Model Interpretation
+
+- **Practical versus statistical significance**:
+  - Chi-square depends on sample size, so large samples can produce significant results for trivial differences, both for overall fit and for SCDTs.
+  - The authors recommend computing a normed fit index value alongside each SCDT. For example, comparing Mt with Ms shows how much explanatory power is lost by fixing the hypothesized paths at zero.
+  - A researcher may sometimes accept a more parsimonious model if the loss in fit is practically trivial, even when it is statistically significant (Anderson and Gerbing 1988, 421).
+- **Cautions about causal inference** (Anderson and Gerbing 1988, 421), drawing on Cliff:
+  - Data never confirm a model; a model only gains support by not being disconfirmed. Other models may fit equally well, especially when few paths are fixed at zero.
+  - Temporal order is not a reliable guide to causation.
+  - The **nominalistic fallacy**: naming a construct does not mean we understand it, because indicators are partly invalid and partly unreliable.
+  - Respecification usually limits the ability to make causal claims.
+- Ideally, researchers would split the sample to develop the model on one half and validate it on the other, but the large samples needed for full-information estimation often make this impractical.
+- Overall, the authors conclude that in most research situations only **qualified** causal statements are justified.
+
+# Conclusion
+
+- The authors present the article as practical guidance for building and evaluating SEMs, with the comprehensive two-step approach as its main contribution.
+- They also provide guidance on how to specify, assess, and respecify confirmatory measurement models.
+- The two-step approach turns SEM into an organized test of construct validity. Convergent and discriminant validity are established in the measurement model, and nomological validity is then tested through the structural model.
+- They argue that SEM can do a great deal for theory development and construct validation, but only if researchers use the two-step approach and remember the basic principles of scientific inference (Anderson and Gerbing 1988, 422).
+- My main takeaway is that conclusions about relationships among constructs are only as trustworthy as the measurement of those constructs, which is why measurement has to come first.
+
+# References
+
+Anderson, James C., and David W. Gerbing. 1988. "Structural Equation Modeling in Practice: A Review and Recommended Two-Step Approach." *Psychological Bulletin* 103 (3): 411–423. https://doi.org/10.1037/0033-2909.103.3.411.
+
+# Appendix
+
+- [GitHub Repository](https://github.com/daisyxhernandez20-oss/sem01-anderson-gerbing-notes)
+- [Published Article Notes on GitHub Pages](https://daisyxhernandez20-oss.github.io/sem01-anderson-gerbing-notes/)
